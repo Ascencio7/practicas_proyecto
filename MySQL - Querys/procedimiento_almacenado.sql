@@ -1,3 +1,5 @@
+-- Procedimientos Almacenados
+
 USE practicas_db;
 
 
@@ -253,3 +255,113 @@ END //
 
 DELIMITER ;
 
+
+
+-- Procedimiento 9: Eliminar estudiante manera logica
+
+DROP PROCEDURE IF EXISTS sp_eliminar_estudiante;
+
+DELIMITER //
+CREATE PROCEDURE sp_eliminar_estudiante(IN p_id INT)
+BEGIN
+    UPDATE estudiantes 
+    SET activo = FALSE 
+    WHERE id = p_id;
+END //
+DELIMITER ;
+
+
+-- Procedimiento 10: Eliminar a las empresas de manera lógica
+
+DROP PROCEDURE IF EXISTS sp_eliminar_empresa;
+
+DELIMITER //
+
+CREATE PROCEDURE sp_eliminar_empresa(IN p_id INT)
+BEGIN
+	IF EXISTS (SELECT 1 FROM empresas WHERE id = p_id) THEN
+	   UPDATE empresas
+	   SET activo = FALSE
+	   WHERE id = p_id;
+
+	   SELECT 'Éxito' AS resultado, 'Empresa desactivada correctamente.' AS mensaje;
+	ELSE
+	   	SELECT 'Error' AS resultado, 'La empresa no existe en la base.' AS mensaje;
+	END IF;
+END //
+
+DELIMITER ;
+
+
+
+-- Procedimiento 11: Eliminar las practicas de manera logica
+
+DROP PROCEDURE IF EXISTS sp_eliminar_empresa;
+
+DELIMITER //
+
+CREATE PROCEDURE sp_eliminar_empresa(IN p_id INT)
+BEGIN
+    UPDATE empresas 
+    SET activo = FALSE 
+    WHERE id = p_id;
+END //
+
+DELIMITER ;
+
+
+
+-- Procedimiento 12: Restaurar las Practicas
+
+DROP PROCEDURE IF EXISTS sp_restaurar_practica;
+
+DELIMITER //
+
+CREATE PROCEDURE sp_restaurar_practica(IN p_id INT)
+BEGIN
+	IF EXISTS (SELECT 1 FROM practicas WHERE id = p_id) THEN
+	   UPDATE practicas
+	   SET activo = TRUE,
+	   	   estado = 'EN_CURSO'
+	   WHERE id = p_id;
+
+	   SELECT 'Éxito' AS resultado, 'La práctica ha sido restaurada correctamente.' AS mensaje;
+	ELSE
+		SELECT 'Error' AS resultado, 'La práctica no existe en la base.' AS mensaje;
+	END IF;
+END //
+
+DELIMITER ;
+
+
+
+-- Procedimiento 13: Restaurar los Estudiantes
+
+DROP PROCEDURE IF EXISTS sp_restaurar_estudiante;
+
+DELIMITER //
+CREATE PROCEDURE sp_restaurar_estudiante(IN p_id INT)
+BEGIN
+    UPDATE estudiantes 
+    SET activo = TRUE 
+    WHERE id = p_id;
+END //
+
+DELIMITER ;
+
+
+
+-- Procedimiento 14: Restaurar a las Empresas
+
+DROP PROCEDURE IF EXISTS sp_restaurar_empresa;
+
+DELIMITER //
+
+CREATE PROCEDURE sp_restaurar_empresa(IN p_id INT)
+BEGIN
+    UPDATE empresas 
+    SET activo = TRUE 
+    WHERE id = p_id;
+END //
+
+DELIMITER ;

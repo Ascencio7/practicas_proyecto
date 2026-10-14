@@ -1,5 +1,7 @@
--- Ejecutar completo en MySQL Workbench / consola
+-- Tablas
+
 CREATE DATABASE IF NOT EXISTS practicas_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
 USE practicas_db;
 
 DROP TABLE IF EXISTS registros;
@@ -55,8 +57,6 @@ CREATE TABLE registros ( -- bitácora de horas
     FOREIGN KEY (practica_id) REFERENCES practicas(id) ON DELETE CASCADE
 );
 
-
-
 CREATE TABLE ciclos_academicos(
     id INT AUTO_INCREMENT PRIMARY KEY,
     codigo VARCHAR(20) NOT NULL UNIQUE,
@@ -65,7 +65,6 @@ CREATE TABLE ciclos_academicos(
     fecha_fin DATE NOT NULL,
     activo BOOLEAN DEFAULT TRUE
 );
-
 
 CREATE TABLE documentos(
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -79,7 +78,6 @@ CREATE TABLE documentos(
     FOREIGN KEY (practica_id) REFERENCES practicas(id) ON DELETE CASCADE
 );
 
-
 CREATE TABLE evaluaciones(
     id INT AUTO_INCREMENT PRIMARY KEY,
     practica_id INT NOT NULL,
@@ -90,4 +88,8 @@ CREATE TABLE evaluaciones(
     FOREIGN KEY (practica_id) REFERENCES practicas(id) ON DELETE CASCADE
 );
 
+
 ALTER TABLE practicas ADD COLUMN ciclo_id INT NULL;
+ALTER TABLE estudiantes ADD COLUMN activo BOOLEAN NOT NULL DEFAULT TRUE;
+ALTER TABLE empresas ADD COLUMN activo BOOLEAN NOT NULL DEFAULT TRUE;
+ALTER TABLE practicas ADD COLUMN activo BOOLEAN NOT NULL DEFAULT TRUE;
