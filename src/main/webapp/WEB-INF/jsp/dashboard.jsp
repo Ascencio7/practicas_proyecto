@@ -16,23 +16,23 @@
 
 <div class="cards-grid">
   <div class="stat-card">
-    <div class="ico">🎓</div>
+    <div class="ico"><i class="fa-solid fa-user-graduate"></i></div>
     <div><b>${t.estudiantes}</b><small>Estudiantes</small></div>
   </div>
   <div class="stat-card">
-    <div class="ico">🏢</div>
+    <div class="ico"><i class="fa-solid fa-building"></i></div>
     <div><b>${t.empresas}</b><small>Empresas</small></div>
   </div>
   <div class="stat-card">
-    <div class="ico">⏳</div>
+    <div class="ico"><i class="fa-solid fa-hourglass-half"></i></div>
     <div><b>${t.en_curso}</b><small>Prácticas en curso</small></div>
   </div>
   <div class="stat-card">
-    <div class="ico">✅</div>
+    <div class="ico"><i class="fa-solid fa-circle-check"></i></div>
     <div><b>${t.finalizadas}</b><small>Finalizadas</small></div>
   </div>
   <div class="stat-card">
-    <div class="ico">⏱️</div>
+    <div class="ico"><i class="fa-solid fa-clock"></i></div>
     <div><b>${t.horas}</b><small>Horas totales</small></div>
   </div>
 </div>
