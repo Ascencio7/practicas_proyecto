@@ -3,32 +3,54 @@
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <jsp:include page="_header.jsp"/>
 
-<div class="bar">
-  <h2>Prácticas Profesionales</h2>
-  <a class="btn primary" href="${ctx}/practicas?accion=nuevo">+ Nueva práctica</a>
-</div>
+<div class="module-page">
+  <header class="page-hero">
+    <div class="page-hero-copy">
+      <span class="page-eyebrow"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Gestión académica</span>
+      <h1>Prácticas profesionales</h1>
+      <p>Administra asignaciones, consulta avances y da seguimiento a cada estudiante.</p>
+    </div>
+    <div class="page-hero-side">
+      <a class="btn page-hero-button" href="${ctx}/practicas?accion=nuevo"><i class="fa-solid fa-plus" aria-hidden="true"></i> Nueva práctica</a>
+      <div class="page-hero-art" aria-hidden="true">
+        <i class="fa-solid fa-briefcase"></i>
+        <i class="fa-solid fa-chart-line"></i>
+      </div>
+    </div>
+  </header>
 
 <!-- ========================================== -->
 <!-- PESTAÑAS DE ACTIVOS E INACTIVOS            -->
 <!-- ========================================== -->
-<div class="tabs-container" style="margin-bottom: 20px; display: flex; gap: 10px; border-bottom: 2px solid #e9ecef; padding-bottom: 10px;">
-  <a href="${ctx}/practicas?tab=activos" class="btn ${empty param.tab || param.tab == 'activos' ? 'primary' : 'secondary'}">Activas</a>
-  <a href="${ctx}/practicas?tab=inactivos" class="btn ${param.tab == 'inactivos' ? 'primary' : 'secondary'}">Inactivas / Eliminadas</a>
+<div class="tabs-container">
+  <a href="${ctx}/practicas?tab=activos" class="module-tab ${empty param.tab || param.tab == 'activos' ? 'on' : ''}"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Activas</a>
+  <a href="${ctx}/practicas?tab=inactivos" class="module-tab ${param.tab == 'inactivos' ? 'on' : ''}"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> Inactivas / eliminadas</a>
 </div>
 
-<form class="search-bar" method="get" action="${ctx}/practicas" id="filterForm">
+<form class="list-toolbar" method="get" action="${ctx}/practicas" id="filterForm">
   <!-- Mantener la pestaña activa al filtrar por estado -->
   <input type="hidden" name="tab" value="${param.tab != null ? param.tab : 'activos'}">
-  
-  <select name="estado" id="estadoSelect" class="select-filter" onchange="document.getElementById('filterForm').submit();">
+  <div class="toolbar-heading">
+    <span class="toolbar-icon"><i class="fa-solid fa-sliders" aria-hidden="true"></i></span>
+    <div><strong>Filtrar prácticas</strong><small>Refina la lista por estado</small></div>
+  </div>
+  <select name="estado" id="estadoSelect" class="select-filter" aria-label="Filtrar por estado">
     <option value="">Todos los estados</option>
     <option value="EN_CURSO" ${estado=='EN_CURSO'?'selected':''}>En curso</option>
     <option value="FINALIZADA" ${estado=='FINALIZADA'?'selected':''}>Finalizada</option>
     <option value="CANCELADA" ${estado=='CANCELADA'?'selected':''}>Cancelada</option>
   </select>
-  <button type="submit" class="btn secondary">Filtrar</button>
+  <button type="submit" class="btn toolbar-submit"><i class="fa-solid fa-filter" aria-hidden="true"></i> Aplicar filtro</button>
 </form>
 
+<section class="data-panel">
+  <div class="data-panel-heading">
+    <div>
+      <h2>${param.tab == 'inactivos' ? 'Historial de prácticas' : 'Listado de prácticas'}</h2>
+      <p>Revisa el estado y el avance de cada práctica.</p>
+    </div>
+    <span class="data-panel-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
+  </div>
 <div class="table-responsive">
   <table class="styled-table">
     <thead>
@@ -57,13 +79,13 @@
             <c:choose>
               <%-- Si estamos en la pestaña de activos --%>
               <c:when test="${empty param.tab || param.tab == 'activos'}">
-                <a href="${ctx}/registros?practica=${p.id}" class="btn-action log">Bitácora</a>
-                <a href="${ctx}/practicas?accion=editar&id=${p.id}" class="btn-action edit">Editar</a>
-                <button type="button" class="btn-action delete" onclick="abrirModalAccion('eliminar', '${ctx}/practicas?accion=eliminar&id=${p.id}')">Eliminar</button>
+                <a href="${ctx}/registros?practica=${p.id}" class="btn-action log"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Bitácora</a>
+                <a href="${ctx}/practicas?accion=editar&id=${p.id}" class="btn-action edit"><i class="fa-solid fa-pen" aria-hidden="true"></i> Editar</a>
+                <button type="button" class="btn-action delete" onclick="abrirModalAccion('eliminar', '${ctx}/practicas?accion=eliminar&id=${p.id}')"><i class="fa-solid fa-trash" aria-hidden="true"></i> Eliminar</button>
               </c:when>
               <%-- Si estamos en la pestaña de inactivos --%>
               <c:otherwise>
-                <button type="button" class="btn-action edit" style="background-color: #28a745; color: white; border: none; cursor: pointer;" onclick="abrirModalAccion('restaurar', '${ctx}/practicas?accion=restaurar&id=${p.id}')">Restaurar</button>
+                <button type="button" class="btn-action restore" onclick="abrirModalAccion('restaurar', '${ctx}/practicas?accion=restaurar&id=${p.id}')">Restaurar</button>
               </c:otherwise>
             </c:choose>
           </td>
@@ -75,6 +97,7 @@
     </tbody>
   </table>
 </div>
+</section>
 
 <!-- ========================================== -->
 <!-- MODAL DE CONFIRMACIÓN DINÁMICO           -->
@@ -94,66 +117,10 @@
   </div>
 </div>
 
-<!-- Estilos rápidos para el Modal y pestañas -->
-<style>
-.custom-modal-overlay {
-  position: fixed;
-  top: 0; left: 0; width: 100%; height: 100%;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-  animation: fadeIn 0.2s ease-in-out;
-}
-.custom-modal-card {
-  background: #fff;
-  padding: 24px;
-  border-radius: 12px;
-  width: 100%;
-  max-width: 400px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-  text-align: left;
-}
-.modal-header h3 { margin-top: 0; color: #333; font-size: 1.25rem; }
-.modal-body p { color: #666; font-size: 0.95rem; line-height: 1.5; }
-.modal-footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 20px;
-}
-.btn.danger {
-  background-color: #dc3545;
-  color: white;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 0.9rem;
-}
-.btn.danger:hover { background-color: #bb2d3b; }
-
-.btn.success {
-  background-color: #28a745;
-  color: white;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 0.9rem;
-}
-.btn.success:hover { background-color: #218838; }
-
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-</style>
-
 <!-- Script para controlar el modal dinámico (Eliminar / Restaurar) -->
 <script>
+  document.body.appendChild(document.getElementById('modalAccion'));
+
   function abrirModalAccion(tipo, urlAccion) {
     const modal = document.getElementById('modalAccion');
     const titulo = document.getElementById('modalTitulo');
@@ -190,4 +157,5 @@
   }
 </script>
 
+</div>
 <jsp:include page="_footer.jsp"/>

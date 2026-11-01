@@ -7,7 +7,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sistema de Seguimiento de Prácticas Profesionales</title>
+    <title>Sistema de Seguimiento de Practicas Profesionales</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="${ctx}/css/style.css?v=<%= System.currentTimeMillis() %>">
 </head>
@@ -20,9 +20,13 @@
             <a href="${ctx}/practicas" class="${currentPath == '/practicas' || currentPath == '/registros' ? 'on' : ''}">Prácticas</a>
             <a href="${ctx}/estudiantes" class="${currentPath == '/estudiantes' ? 'on' : ''}">Estudiantes</a>
             <a href="${ctx}/empresas" class="${currentPath == '/empresas' ? 'on' : ''}">Empresas</a>
+            <a href="${ctx}/reportes" class="${currentPath == '/reportes' ? 'on' : ''}">Reportes</a>
         </div>
         <div class="nav-user">
-            <span class="user"><c:out value="${sessionScope.usuario}"/></span>
+            <a href="${ctx}/perfil" class="nav-profile ${currentPath == '/perfil' ? 'on' : ''}">
+                <i class="fa-solid fa-circle-user" aria-hidden="true"></i>
+                <span>Mi perfil</span>
+            </a>
             <a href="${ctx}/login?accion=salir" class="btn-salir">Cerrar sesión</a>
         </div>
     </c:if>

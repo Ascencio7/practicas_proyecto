@@ -3,21 +3,34 @@
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <jsp:include page="_header.jsp"/>
 
-<div class="form-header">
-  <h2>${empty pr ? 'Registrar Nueva Práctica' : 'Actualizar Información de Práctica'}</h2>
-</div>
+<div class="module-page">
+  <header class="page-hero form-page-hero">
+    <div class="page-hero-copy">
+      <span class="page-eyebrow"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Gestión académica</span>
+      <h1>${empty pr ? 'Nueva práctica' : 'Editar práctica'}</h1>
+      <p>Asigna estudiante y empresa, define el periodo y configura las horas requeridas.</p>
+    </div>
+    <div class="page-hero-art" aria-hidden="true">
+      <i class="fa-solid fa-briefcase"></i>
+      <i class="fa-solid fa-calendar-check"></i>
+    </div>
+  </header>
 
-<form class="card-form" method="post" action="${ctx}/practicas">
+<form class="card-form module-form-card" method="post" action="${ctx}/practicas">
+  <div class="form-card-heading">
+    <span class="toolbar-icon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></span>
+    <div><h2>Datos de la práctica</h2><p>Los campos marcados con * son obligatorios.</p></div>
+  </div>
   <input type="hidden" name="id" value="${pr.id}">
   
   <div class="grid-form">
     <!-- SELECCIÓN DE ESTUDIANTE CON BUSCADOR / MODAL -->
-    <div class="form-group" style="grid-column: 1 / -1;">
+    <div class="form-group form-group-wide">
       <label>Estudiante *</label>
       <input type="hidden" id="estudiante_id" name="estudiante_id" value="${pr.estudiante_id}" required>
       
-      <div class="estudiante-seleccionada-container" style="display: flex; gap: 10px; align-items: center; background: #f8f9fa; padding: 12px; border-radius: 6px; border: 1px solid #ddd;">
-        <div id="estudiante-info" style="flex-grow: 1;">
+      <div class="estudiante-seleccionada-container selected-entity">
+        <div id="estudiante-info" class="selection-info">
           <c:choose>
             <c:when test="${not empty pr.estudiante_id}">
               <c:set var="estudianteEncontrado" value="false"/>
@@ -33,7 +46,7 @@
               </c:if>
             </c:when>
             <c:otherwise>
-              <span style="color: #666;" id="lbl-tipo-carrera">Ningún estudiante seleccionado...</span>
+              <span id="lbl-tipo-carrera">Ningún estudiante seleccionado...</span>
             </c:otherwise>
           </c:choose>
         </div>
@@ -42,12 +55,12 @@
     </div>
     
     <!-- SELECCIÓN DE EMPRESA CON BUSCADOR / MODAL -->
-    <div class="form-group" style="grid-column: 1 / -1;">
+    <div class="form-group form-group-wide">
       <label>Empresa *</label>
       <input type="hidden" id="empresa_id" name="empresa_id" value="${pr.empresa_id}" required>
       
-      <div class="empresa-seleccionada-container" style="display: flex; gap: 10px; align-items: center; background: #f8f9fa; padding: 12px; border-radius: 6px; border: 1px solid #ddd;">
-        <div id="empresa-info" style="flex-grow: 1;">
+      <div class="empresa-seleccionada-container selected-entity">
+        <div id="empresa-info" class="selection-info">
           <c:choose>
             <c:when test="${not empty pr.empresa_id}">
               <c:set var="empresaEncontrada" value="false"/>
@@ -64,7 +77,7 @@
               </c:if>
             </c:when>
             <c:otherwise>
-              <span style="color: #666;">Ninguna empresa seleccionada...</span>
+              <span>Ninguna empresa seleccionada...</span>
             </c:otherwise>
           </c:choose>
         </div>
@@ -89,8 +102,8 @@
     
     <!-- CAMPO DE HORAS REQUERIDAS CONECTADO AL TIPO DE CARRERA -->
     <div class="form-group">
-      <label>Horas Requeridas * <small style="color: #007bff; font-weight: normal;">(Detecta automáticamente el tipo de carrera)</small></label>
-      <select id="horas_requeridas" name="horas_requeridas" class="select-filter" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" onfocus="detectarHorasSegunEstudiante()">
+      <label>Horas Requeridas * <small>(Detecta automáticamente el tipo de carrera)</small></label>
+      <select id="horas_requeridas" name="horas_requeridas" class="select-filter" required onfocus="detectarHorasSegunEstudiante()">
         <option value="480" ${pr.horas_requeridas == 480 || empty pr ? 'selected' : ''}>480 Horas (Técnico)</option>
         <option value="650" ${pr.horas_requeridas == 650 ? 'selected' : ''}>650 Horas (Ingeniería)</option>
       </select>
@@ -224,7 +237,7 @@ function limpiarFiltroEstudiantes() {
 
 function seleccionarEstudiante(id, carnet, nombre, tipoCarrera) {
   document.getElementById('estudiante_id').value = id;
-  document.getElementById('estudiante-info').innerHTML = `<strong>\${carnet} - \${nombre}</strong> <span class="text-muted" id="lbl-tipo-carrera" style="font-size: 0.9rem;" data-tipo="\${tipoCarrera}">(\${tipoCarrera})</span>`;
+  document.getElementById('estudiante-info').innerHTML = `<strong>\${carnet} - \${nombre}</strong> <span class="text-muted" id="lbl-tipo-carrera" data-tipo="\${tipoCarrera}">(\${tipoCarrera})</span>`;
   
   // Asignar automáticamente las horas requeridas de inmediato al seleccionar el alumno
   aplicarHorasSegunTipo(tipoCarrera);
@@ -315,4 +328,5 @@ window.addEventListener('click', function(event) {
 });
 </script>
 
+</div>
 <jsp:include page="_footer.jsp"/>

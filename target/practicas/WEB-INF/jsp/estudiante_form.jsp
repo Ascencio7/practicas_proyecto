@@ -3,11 +3,24 @@
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <jsp:include page="_header.jsp"/>
 
-<div class="form-header">
-  <h2>${empty e ? 'Registrar Nuevo Estudiante' : 'Actualizar Información de Estudiante'}</h2>
-</div>
+<div class="module-page">
+  <header class="page-hero form-page-hero">
+    <div class="page-hero-copy">
+      <span class="page-eyebrow"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i> Comunidad estudiantil</span>
+      <h1>${empty e ? 'Nuevo estudiante' : 'Editar estudiante'}</h1>
+      <p>Completa la información académica y de contacto del estudiante.</p>
+    </div>
+    <div class="page-hero-art" aria-hidden="true">
+      <i class="fa-solid fa-user-plus"></i>
+      <i class="fa-solid fa-id-card"></i>
+    </div>
+  </header>
 
-<form class="card-form" method="post" action="${ctx}/estudiantes">
+<form class="card-form module-form-card" method="post" action="${ctx}/estudiantes">
+  <div class="form-card-heading">
+    <span class="toolbar-icon"><i class="fa-solid fa-address-card" aria-hidden="true"></i></span>
+    <div><h2>Datos del estudiante</h2><p>Los campos marcados con * son obligatorios.</p></div>
+  </div>
   <input type="hidden" name="id" value="${e.id}">
   <div class="grid-form">
     <div class="form-group">
@@ -30,7 +43,7 @@
     <!-- NUEVO CAMPO: Tipo de Carrera para las Horas Requeridas -->
     <div class="form-group">
       <label>Nivel de Carrera (Horas de Práctica) *</label>
-      <select name="tipo_carrera" class="select-filter" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+      <select name="tipo_carrera" class="select-filter" required>
         <option value="">Seleccione el nivel...</option>
         <option value="TECNICO" ${e.tipo_carrera == 'TECNICO' ? 'selected' : ''}>Técnico (480 horas)</option>
         <option value="INGENIERIA" ${e.tipo_carrera == 'INGENIERIA' ? 'selected' : ''}>Ingeniería (650 horas)</option>
@@ -70,4 +83,5 @@ function formatearTelefono(input) {
 }
 </script>
 
+</div>
 <jsp:include page="_footer.jsp"/>

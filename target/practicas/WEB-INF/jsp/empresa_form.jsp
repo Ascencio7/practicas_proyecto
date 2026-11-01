@@ -3,11 +3,24 @@
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <jsp:include page="_header.jsp"/>
 
-<div class="form-header">
-  <h2>${empty e ? 'Registrar Nueva Empresa' : 'Actualizar Información de Empresa'}</h2>
-</div>
+<div class="module-page">
+  <header class="page-hero form-page-hero">
+    <div class="page-hero-copy">
+      <span class="page-eyebrow"><i class="fa-solid fa-handshake" aria-hidden="true"></i> Red de colaboración</span>
+      <h1>${empty e ? 'Nueva empresa' : 'Editar empresa'}</h1>
+      <p>Registra la institución y los datos de las personas de contacto.</p>
+    </div>
+    <div class="page-hero-art" aria-hidden="true">
+      <i class="fa-solid fa-building"></i>
+      <i class="fa-solid fa-address-card"></i>
+    </div>
+  </header>
 
-<form class="card-form" method="post" action="${ctx}/empresas">
+<form class="card-form module-form-card" method="post" action="${ctx}/empresas">
+  <div class="form-card-heading">
+    <span class="toolbar-icon"><i class="fa-solid fa-building" aria-hidden="true"></i></span>
+    <div><h2>Datos de la empresa</h2><p>Los campos marcados con * son obligatorios.</p></div>
+  </div>
   <input type="hidden" name="id" value="${e.id}">
   <div class="grid-form">
     <div class="form-group">
@@ -28,7 +41,7 @@
              maxlength="9" placeholder="0000-0000" autocomplete="off"
              oninput="formatearTelefono(this);">
     </div>
-    <div class="form-group" style="grid-column: 1 / -1;">
+    <div class="form-group form-group-wide">
       <label>Dirección</label>
       <input name="direccion" value="<c:out value='${e.direccion}'/>" placeholder="Ubicación física de la empresa">
     </div>
@@ -54,4 +67,5 @@ function formatearTelefono(input) {
 }
 </script>
 
+</div>
 <jsp:include page="_footer.jsp"/>

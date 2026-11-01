@@ -3,26 +3,52 @@
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <jsp:include page="_header.jsp"/>
 
-<div class="bar">
-  <h2>Gestión de Estudiantes</h2>
-  <a class="btn primary" href="${ctx}/estudiantes?accion=nuevo">+ Nuevo Estudiante</a>
-</div>
+<div class="module-page">
+  <header class="page-hero">
+    <div class="page-hero-copy">
+      <span class="page-eyebrow"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i> Comunidad estudiantil</span>
+      <h1>Gestión de estudiantes</h1>
+      <p>Administra perfiles y consulta la información académica de los participantes.</p>
+    </div>
+    <div class="page-hero-side">
+      <a class="btn page-hero-button" href="${ctx}/estudiantes?accion=nuevo"><i class="fa-solid fa-plus" aria-hidden="true"></i> Nuevo estudiante</a>
+      <div class="page-hero-art" aria-hidden="true">
+        <i class="fa-solid fa-user-graduate"></i>
+        <i class="fa-solid fa-id-card"></i>
+      </div>
+    </div>
+  </header>
 
 <!-- ========================================== -->
 <!-- PESTAÑAS DE ACTIVOS E INACTIVOS            -->
 <!-- ========================================== -->
-<div class="tabs-container" style="margin-bottom: 20px; display: flex; gap: 10px; border-bottom: 2px solid #e9ecef; padding-bottom: 10px;">
-  <a href="${ctx}/estudiantes?tab=activos&q=${q}" class="btn ${empty param.tab || param.tab == 'activos' ? 'primary' : 'secondary'}">Activos</a>
-  <a href="${ctx}/estudiantes?tab=inactivos&q=${q}" class="btn ${param.tab == 'inactivos' ? 'primary' : 'secondary'}">Inactivos / Eliminados</a>
+<div class="tabs-container">
+  <a href="${ctx}/estudiantes?tab=activos&q=${q}" class="module-tab ${empty param.tab || param.tab == 'activos' ? 'on' : ''}"><i class="fa-solid fa-user-check" aria-hidden="true"></i> Activos</a>
+  <a href="${ctx}/estudiantes?tab=inactivos&q=${q}" class="module-tab ${param.tab == 'inactivos' ? 'on' : ''}"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> Inactivos / eliminados</a>
 </div>
 
-<form class="search-bar" method="get" action="${ctx}/estudiantes">
+<form class="list-toolbar" method="get" action="${ctx}/estudiantes">
   <!-- Mantener la pestaña activa al realizar búsquedas -->
   <input type="hidden" name="tab" value="${param.tab != null ? param.tab : 'activos'}">
-  <input name="q" id="searchInput" value="<c:out value='${q}'/>" placeholder="Buscar por nombre o carnet" autocomplete="off">
-  <button type="submit" class="btn secondary">Buscar</button>
+  <div class="toolbar-heading">
+    <span class="toolbar-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+    <div><strong>Buscar estudiantes</strong><small>Por nombre o carnet</small></div>
+  </div>
+  <div class="toolbar-search">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <input name="q" id="searchInput" value="<c:out value='${q}'/>" placeholder="Escribe un nombre o carnet" autocomplete="off">
+  </div>
+  <button type="submit" class="btn toolbar-submit">Buscar</button>
 </form>
 
+<section class="data-panel">
+  <div class="data-panel-heading">
+    <div>
+      <h2>${param.tab == 'inactivos' ? 'Historial de estudiantes' : 'Listado de estudiantes'}</h2>
+      <p>Información de contacto y nivel académico.</p>
+    </div>
+    <span class="data-panel-icon"><i class="fa-solid fa-address-book" aria-hidden="true"></i></span>
+  </div>
 <div class="table-responsive">
   <table class="styled-table" id="estudiantesTable">
     <thead>
@@ -52,7 +78,7 @@
               </c:when>
               <%-- Pestaña Inactivos --%>
               <c:otherwise>
-                <button type="button" class="btn-action edit" style="background-color: #28a745; color: white; border: none; cursor: pointer;" onclick="abrirModalAccion('restaurar', '${ctx}/estudiantes?accion=restaurar&id=${e.id}&tab=inactivos')">Restaurar</button>
+                <button type="button" class="btn-action restore" onclick="abrirModalAccion('restaurar', '${ctx}/estudiantes?accion=restaurar&id=${e.id}&tab=inactivos')">Restaurar</button>
               </c:otherwise>
             </c:choose>
           </td>
@@ -64,6 +90,7 @@
     </tbody>
   </table>
 </div>
+</section>
 
 <!-- ========================================== -->
 <!-- MODAL DE CONFIRMACIÓN DINÁMICO           -->
@@ -82,64 +109,6 @@
     </div>
   </div>
 </div>
-
-<!-- Estilos rápidos para el Modal y pestañas -->
-<style>
-.custom-modal-overlay {
-  position: fixed;
-  top: 0; left: 0; width: 100%; height: 100%;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-  animation: fadeIn 0.2s ease-in-out;
-}
-.custom-modal-card {
-  background: #fff;
-  padding: 24px;
-  border-radius: 12px;
-  width: 100%;
-  max-width: 400px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-  text-align: left;
-}
-.modal-header h3 { margin-top: 0; color: #333; font-size: 1.25rem; }
-.modal-body p { color: #666; font-size: 0.95rem; line-height: 1.5; }
-.modal-footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 20px;
-}
-.btn.danger {
-  background-color: #dc3545;
-  color: white;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 0.9rem;
-}
-.btn.danger:hover { background-color: #bb2d3b; }
-
-.btn.success {
-  background-color: #28a745;
-  color: white;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 0.9rem;
-}
-.btn.success:hover { background-color: #218838; }
-
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-</style>
 
 <script>
 // Filtrado instantáneo en tiempo real mientras el usuario escribe
@@ -199,4 +168,5 @@ window.onclick = function(event) {
 }
 </script>
 
+</div>
 <jsp:include page="_footer.jsp"/>

@@ -4,22 +4,37 @@
 <jsp:include page="_header.jsp"/>
 <fmt:formatNumber var="pct" value="${pr.horas_hechas * 100 / pr.horas_requeridas}" maxFractionDigits="0" groupingUsed="false"/>
 
-<div class="bar">
-  <h2>Bitácora de Horas</h2>
-  <a class="btn gris" href="${ctx}/practicas">← Volver a Prácticas</a>
-</div>
+<div class="module-page">
+  <header class="page-hero">
+    <div class="page-hero-copy">
+      <span class="page-eyebrow"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Seguimiento de actividades</span>
+      <h1>Bitácora de horas</h1>
+      <p>Consulta y registra las actividades realizadas durante la práctica profesional.</p>
+    </div>
+    <div class="page-hero-side">
+      <a class="btn page-hero-button" href="${ctx}/practicas"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver a prácticas</a>
+      <div class="page-hero-art" aria-hidden="true">
+        <i class="fa-solid fa-book-open"></i>
+        <i class="fa-solid fa-clock"></i>
+      </div>
+    </div>
+  </header>
 
-<div class="card-form">
+<section class="section-container practice-summary">
   <div style="margin-bottom: 10px;">
     <b><c:out value="${pr.carnet} - ${pr.estudiante}"/></b> en <b><c:out value="${pr.empresa}"/></b>
     <span class="tag ${pr.estado}" style="margin-left: 10px;">${pr.estado}</span>
   </div>
   <div class="pbg" style="max-width:100%"><div class="pfg" style="width:${pct > 100 ? 100 : pct}%"></div></div>
   <small>${pr.horas_hechas} de ${pr.horas_requeridas} horas completadas (${pct}%)</small>
-</div>
+</section>
 
 <c:if test="${pr.estado == 'EN_CURSO'}">
-<form class="card-form" method="post" action="${ctx}/registros">
+<form class="card-form module-form-card" method="post" action="${ctx}/registros">
+  <div class="form-card-heading">
+    <span class="toolbar-icon"><i class="fa-solid fa-square-plus" aria-hidden="true"></i></span>
+    <div><h2>Registrar actividad</h2><p>Agrega la fecha, duración y descripción del trabajo realizado.</p></div>
+  </div>
   <input type="hidden" name="practica" value="${pr.id}">
   <div class="grid-form">
     <div class="form-group"><label>Fecha *</label><input type="date" name="fecha" required></div>
@@ -35,6 +50,14 @@
 </form>
 </c:if>
 
+<section class="data-panel">
+  <div class="data-panel-heading">
+    <div>
+      <h2>Historial de actividades</h2>
+      <p>Registros de horas asociados a esta práctica.</p>
+    </div>
+    <span class="data-panel-icon"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i></span>
+  </div>
 <div class="table-responsive">
   <table class="styled-table">
     <thead>
@@ -52,7 +75,11 @@
           <td><span class="badge-horas"><b>${r.horas}</b> h</span></td>
           <td><c:out value="${r.actividad}"/></td>
           <td class="acc">
-            <a class="btn-action delete" href="${ctx}/registros?accion=eliminar&id=${r.id}&practica=${pr.id}" onclick="return confirm('¿Está seguro de eliminar este registro?')">Eliminar</a>
+            <button type="button" class="btn-action delete"
+                    aria-haspopup="dialog" aria-controls="modalEliminarRegistro"
+                    onclick="abrirConfirmacionEliminacion('${ctx}/registros?accion=eliminar&amp;id=${r.id}&amp;practica=${pr.id}')">
+              <i class="fa-solid fa-trash" aria-hidden="true"></i> Eliminar
+            </button>
           </td>
         </tr>
       </c:forEach>
@@ -62,5 +89,59 @@
     </tbody>
   </table>
 </div>
+</section>
 
+<div id="modalEliminarRegistro" class="custom-modal-overlay" style="display: none;"
+     role="presentation" onclick="cerrarConfirmacionEliminacion(event)">
+  <section class="custom-modal-card" role="alertdialog" aria-modal="true"
+           aria-labelledby="modalEliminarTitulo" aria-describedby="modalEliminarMensaje"
+           onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3 id="modalEliminarTitulo">¿Eliminar registro?</h3>
+    </div>
+    <div class="modal-body">
+      <p id="modalEliminarMensaje">Esta acción eliminará el registro de horas de la bitácora.</p>
+    </div>
+    <div class="modal-footer">
+      <button id="cancelarEliminarRegistro" type="button" class="btn secondary"
+              onclick="cerrarConfirmacionEliminacion()">Cancelar</button>
+      <a id="confirmarEliminarRegistro" href="#" class="btn danger">
+        <i class="fa-solid fa-trash" aria-hidden="true"></i> Sí, eliminar
+      </a>
+    </div>
+  </section>
+</div>
+
+<script>
+  let botonEliminarAnterior = null;
+  const modalEliminarRegistro = document.getElementById('modalEliminarRegistro');
+  document.body.appendChild(modalEliminarRegistro);
+
+  function abrirConfirmacionEliminacion(url) {
+    botonEliminarAnterior = document.activeElement;
+    document.getElementById('confirmarEliminarRegistro').href = url;
+    modalEliminarRegistro.style.display = 'flex';
+    document.getElementById('cancelarEliminarRegistro').focus();
+  }
+
+  function cerrarConfirmacionEliminacion(event) {
+    if (event && event.target !== event.currentTarget) {
+      return;
+    }
+
+    modalEliminarRegistro.style.display = 'none';
+    if (botonEliminarAnterior) {
+      botonEliminarAnterior.focus();
+      botonEliminarAnterior = null;
+    }
+  }
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && modalEliminarRegistro.style.display === 'flex') {
+      cerrarConfirmacionEliminacion();
+    }
+  });
+</script>
+
+</div>
 <jsp:include page="_footer.jsp"/>

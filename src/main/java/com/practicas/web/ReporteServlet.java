@@ -25,6 +25,7 @@ import java.util.Map;
  *   /reportes?tipo=avance&practica=ID               -> Reporte de avance de una práctica
  *   /reportes?tipo=empresa&empresa=ID               -> Reporte de pasantes por empresa
  *   /reportes?tipo=bitacora&practica=ID             -> Bitácora detallada de una práctica
+ *   /reportes?formato=pdf&tipo=...                  -> Descarga PDF del reporte solicitado
  *   /reportes                                       -> Menú principal de reportes
  */
 @WebServlet("/reportes")
@@ -33,6 +34,11 @@ public class ReporteServlet extends BaseServlet {
     @Override
     protected void doGet(HttpServletRequest rq, HttpServletResponse rs)
             throws ServletException, IOException {
+
+        if ("pdf".equals(p(rq, "formato"))) {
+            new ReportePdfGenerator().generate(rq, rs);
+            return;
+        }
 
         String tipo = p(rq, "tipo");
 
@@ -74,6 +80,11 @@ public class ReporteServlet extends BaseServlet {
                     // Encabezado — mismo SP que el reporte
                     Map<String, Object> encabezado = Db.one(
                         "CALL sp_reporte_avance_practica(?)", practicaId);
+                    if (encabezado == null) {
+                        flash(rq, "No se encontró la práctica seleccionada.");
+                        rs.sendRedirect(rq.getContextPath() + "/reportes");
+                        return;
+                    }
 
                     // Detalle de la bitácora para complementar la vista
                     List<Map<String, Object>> bitacora = Db.query(
@@ -104,6 +115,11 @@ public class ReporteServlet extends BaseServlet {
                     Map<String, Object> empresa = Db.one(
                         "SELECT id, nombre, contacto, correo, telefono, direccion "
                       + "FROM empresas WHERE id=?", empresaId);
+                    if (empresa == null) {
+                        flash(rq, "No se encontró la empresa seleccionada.");
+                        rs.sendRedirect(rq.getContextPath() + "/reportes");
+                        return;
+                    }
 
                     rq.setAttribute("reporte", datos);
                     rq.setAttribute("empresa", empresa);
@@ -135,6 +151,11 @@ public class ReporteServlet extends BaseServlet {
                       + "JOIN estudiantes e ON e.id = p.estudiante_id "
                       + "JOIN empresas   m ON m.id = p.empresa_id "
                       + "WHERE p.id = ?", practicaId);
+                    if (practica == null) {
+                        flash(rq, "No se encontró la práctica seleccionada.");
+                        rs.sendRedirect(rq.getContextPath() + "/reportes");
+                        return;
+                    }
 
                     rq.setAttribute("reporte", datos);
                     rq.setAttribute("practica", practica);

@@ -27,7 +27,7 @@ BEGIN
         p.fecha_fin,
         p.horas_requeridas,
         COALESCE(SUM(r.horas), 0) AS horas_hechas,
-        (p.horas_requeridas - COALESCE(SUM(r.horas), 0)) AS horas_faltantes,
+        GREATEST(0, p.horas_requeridas - COALESCE(SUM(r.horas), 0)) AS horas_faltantes,
         ROUND((COALESCE(SUM(r.horas), 0) / p.horas_requeridas) * 100, 2) AS porcentaje_avance,
         p.estado
     FROM practicas p
