@@ -18,7 +18,7 @@ public class AuthFilter implements Filter {
         rq.setAttribute("ctx", rq.getContextPath());   // ${ctx} disponible en los JSP
 
         String path = rq.getRequestURI().substring(rq.getContextPath().length());
-        boolean publico = path.startsWith("/login") || path.startsWith("/css/");
+        boolean publico = path.startsWith("/login") || path.startsWith("/registro-sesion")  || path.startsWith("/css/");
         HttpSession s = rq.getSession(false);
         boolean logueado = s != null && s.getAttribute("usuario") != null;
 

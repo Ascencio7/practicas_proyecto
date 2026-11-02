@@ -64,6 +64,9 @@
         <button type="submit" class="btn-submit">
           Iniciar sesión <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </button>
+        <p class="login-security">
+  ¿No tienes cuenta? <a href="${ctx}/registro-sesion">Crear una cuenta</a>
+</p>
       </form>
       <p class="login-security"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Sistema exclusivo para administradores autorizados</p>
     </div>
