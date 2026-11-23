@@ -45,8 +45,8 @@
       <label>Nivel de Carrera (Horas de Práctica) *</label>
       <select name="tipo_carrera" class="select-filter" required>
         <option value="">Seleccione el nivel...</option>
-        <option value="TECNICO" ${e.tipo_carrera == 'TECNICO' ? 'selected' : ''}>Técnico (480 horas)</option>
-        <option value="INGENIERIA" ${e.tipo_carrera == 'INGENIERIA' ? 'selected' : ''}>Ingeniería (650 horas)</option>
+        <option value="Técnico (480 horas)" ${e.tipo_carrera == 'Técnico (480 horas)' ? 'selected' : ''}>Técnico (480 horas)</option>
+        <option value="Ingeniería (650 horas)" ${e.tipo_carrera == 'Ingeniería (650 horas)' ? 'selected' : ''}>Ingeniería (650 horas)</option>
       </select>
     </div>
     
@@ -71,14 +71,31 @@
 
 <script>
 function formatearTelefono(input) {
+    // Guardar la posición actual del cursor
+    let cursorPos = input.selectionStart;
+    let originalLength = input.value.length;
+    
+    // Quitar todo lo que no sea número
     let valor = input.value.replace(/\D/g, '');
+    
+    // Limitar a 8 números máximo
     if (valor.length > 8) {
         valor = valor.slice(0, 8);
     }
+    
+    // Dar formato con el guion
+    let formateado = valor;
     if (valor.length > 4) {
-        input.value = valor.slice(0, 4) + '-' + valor.slice(4);
-    } else {
-        input.value = valor;
+        formateado = valor.slice(0, 4) + '-' + valor.slice(4);
+    }
+    
+    // Asignar el valor de vuelta
+    input.value = formateado;
+    
+    // Ajustar la posición del cursor para que no salte al final
+    if (cursorPos < originalLength || input.value.length === originalLength) {
+        // Si el usuario está borrando, mover el cursor un paso atrás
+        input.setSelectionRange(cursorPos, cursorPos);
     }
 }
 </script>

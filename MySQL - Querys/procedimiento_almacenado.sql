@@ -365,3 +365,63 @@ BEGIN
 END //
 
 DELIMITER ;
+
+DROP PROCEDURE IF EXISTS sp_registrar_estudiante;
+
+DELIMITER //
+CREATE PROCEDURE sp_registrar_estudiante(
+    IN p_carnet VARCHAR(20),
+    IN p_nombre VARCHAR(100),
+    IN p_carrera VARCHAR(100),
+    IN p_correo VARCHAR(100),
+    IN p_telefono VARCHAR(20)
+)
+BEGIN
+    INSERT INTO estudiantes (carnet, nombre, carrera, correo, telefono, activo) 
+    VALUES (p_carnet, p_nombre, p_carrera, p_correo, p_telefono, TRUE);
+END //
+DELIMITER ;
+
+-- Procedimiento para Registrar Estudiante
+DROP PROCEDURE IF EXISTS sp_registrar_estudiante;
+
+DELIMITER //
+CREATE PROCEDURE sp_registrar_estudiante(
+    IN p_carnet VARCHAR(20),
+    IN p_nombre VARCHAR(100),
+    IN p_carrera VARCHAR(100),
+    IN p_tipo_carrera VARCHAR(50), -- <--- AGREGADO
+    IN p_correo VARCHAR(100),
+    IN p_telefono VARCHAR(20)
+)
+BEGIN
+    INSERT INTO estudiantes (carnet, nombre, carrera, tipo_carrera, correo, telefono, activo) 
+    VALUES (p_carnet, p_nombre, p_carrera, p_tipo_carrera, p_correo, p_telefono, TRUE);
+END //
+DELIMITER ;
+
+
+-- Procedimiento para Actualizar Estudiante
+DROP PROCEDURE IF EXISTS sp_actualizar_estudiante;
+
+DELIMITER //
+CREATE PROCEDURE sp_actualizar_estudiante(
+    IN p_id INT,
+    IN p_carnet VARCHAR(20),
+    IN p_nombre VARCHAR(100),
+    IN p_carrera VARCHAR(100),
+    IN p_tipo_carrera VARCHAR(50), 
+    IN p_correo VARCHAR(100),
+    IN p_telefono VARCHAR(20)
+)
+BEGIN
+    UPDATE estudiantes 
+    SET carnet = p_carnet, 
+        nombre = p_nombre, 
+        carrera = p_carrera,
+        tipo_carrera = p_tipo_carrera, 
+        correo = p_correo, 
+        telefono = p_telefono 
+    WHERE id = p_id;
+END //
+DELIMITER ;

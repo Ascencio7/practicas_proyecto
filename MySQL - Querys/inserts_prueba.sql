@@ -24,4 +24,4 @@ INSERT INTO registros (practica_id, fecha, horas, actividad) VALUES
 
 
 
-select * from empresas
+select * from estudiantes

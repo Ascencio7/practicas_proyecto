@@ -117,10 +117,11 @@ public class EstudianteServlet extends BaseServlet {
                 flash(rq, "Estudiante actualizado exitosamente.");
             }
             rs.sendRedirect(rq.getContextPath() + "/estudiantes");
-        } catch (Exception ex) {
-            ex.printStackTrace();
-            flash(rq, "No se pudo guardar: verifique si el carnet ya se encuentra registrado.");
-            rs.sendRedirect(rq.getContextPath() + "/estudiantes");
-        }
+      } catch (Exception ex) {
+    ex.printStackTrace();
+    // Esto te mostrará en pantalla el error exacto de MySQL, no el mensaje genérico
+    flash(rq, "Error: " + ex.getMessage()); 
+    rs.sendRedirect(rq.getContextPath() + "/estudiantes");
+}
     }
 }

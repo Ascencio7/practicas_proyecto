@@ -22,6 +22,7 @@ CREATE TABLE estudiantes (
     carnet VARCHAR(20) NOT NULL UNIQUE,
     nombre VARCHAR(100) NOT NULL,
     carrera VARCHAR(100),
+    tipo_carrera VARCHAR(50), 
     correo VARCHAR(100),
     telefono VARCHAR(20)
 );
