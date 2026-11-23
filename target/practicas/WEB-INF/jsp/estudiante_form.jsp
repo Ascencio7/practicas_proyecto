@@ -44,10 +44,10 @@
     <div class="form-group">
       <label>Nivel de Carrera (Horas de Práctica) *</label>
       <select name="tipo_carrera" class="select-filter" required>
-    <option value="">Seleccione el nivel...</option>
-    <option value="TECNICO" <c:if test="${e.tipo_carrera == 'TECNICO'}">selected</c:if>>Técnico (480 horas)</option>
-    <option value="INGENIERIA" <c:if test="${e.tipo_carrera == 'INGENIERIA'}">selected</c:if>>Ingeniería (650 horas)</option>
-</select>
+        <option value="">Seleccione el nivel...</option>
+        <option value="TECNICO"<c:if test="${e.tipo_carrera == 'TECNICO'}"> selected</c:if>>Técnico (480 horas)</option>
+        <option value="INGENIERIA"<c:if test="${e.tipo_carrera == 'INGENIERIA'}"> selected</c:if>>Ingeniería (650 horas)</option>
+      </select>
     </div>
     
     <div class="form-group">
