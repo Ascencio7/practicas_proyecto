@@ -468,11 +468,16 @@ CREATE PROCEDURE sp_registrar_estudiante(
     IN p_carnet VARCHAR(20),
     IN p_nombre VARCHAR(100),
     IN p_carrera VARCHAR(100),
-    IN p_tipo_carrera VARCHAR(50), -- <--- AGREGADO
+    IN p_tipo_carrera VARCHAR(20),
     IN p_correo VARCHAR(100),
     IN p_telefono VARCHAR(20)
 )
 BEGIN
+    IF p_tipo_carrera NOT IN ('TECNICO', 'INGENIERIA') THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'El nivel de carrera debe ser TECNICO o INGENIERIA.';
+    END IF;
+
     INSERT INTO estudiantes (carnet, nombre, carrera, tipo_carrera, correo, telefono, activo) 
     VALUES (p_carnet, p_nombre, p_carrera, p_tipo_carrera, p_correo, p_telefono, TRUE);
 END //
@@ -488,11 +493,16 @@ CREATE PROCEDURE sp_actualizar_estudiante(
     IN p_carnet VARCHAR(20),
     IN p_nombre VARCHAR(100),
     IN p_carrera VARCHAR(100),
-    IN p_tipo_carrera VARCHAR(50), 
+    IN p_tipo_carrera VARCHAR(20),
     IN p_correo VARCHAR(100),
     IN p_telefono VARCHAR(20)
 )
 BEGIN
+    IF p_tipo_carrera NOT IN ('TECNICO', 'INGENIERIA') THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'El nivel de carrera debe ser TECNICO o INGENIERIA.';
+    END IF;
+
     UPDATE estudiantes 
     SET carnet = p_carnet, 
         nombre = p_nombre, 
