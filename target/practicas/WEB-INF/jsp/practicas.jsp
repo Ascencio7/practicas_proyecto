@@ -119,16 +119,26 @@
 
 <!-- Script para controlar el modal dinámico (Eliminar / Restaurar) -->
 <script>
-  document.body.appendChild(document.getElementById('modalAccion'));
+  if (window.__practicasModalHandler) {
+    window.removeEventListener('click', window.__practicasModalHandler);
+  }
+  window.__practicasModalHandler = function (event) {
+    const modal = document.getElementById('modalAccion');
+    if (modal && event.target === modal) {
+      cerrarModalAccion();
+    }
+  };
+  window.addEventListener('click', window.__practicasModalHandler);
 
   function abrirModalAccion(tipo, urlAccion) {
     const modal = document.getElementById('modalAccion');
     const titulo = document.getElementById('modalTitulo');
     const mensaje = document.getElementById('modalMensaje');
     const btnConfirmar = document.getElementById('btnConfirmarAccion');
-    
+    if (!modal) return;
+
     btnConfirmar.href = urlAccion;
-    
+
     if (tipo === 'eliminar') {
       titulo.textContent = '¿Eliminar práctica?';
       mensaje.textContent = 'Estás a punto de desactivar esta práctica de forma lógica. Pasará al historial de inactivos.';
@@ -140,20 +150,13 @@
       btnConfirmar.className = 'btn success';
       btnConfirmar.textContent = 'Sí, restaurar';
     }
-    
+
     modal.style.display = 'flex';
   }
 
   function cerrarModalAccion() {
     const modal = document.getElementById('modalAccion');
-    modal.style.display = 'none';
-  }
-
-  window.onclick = function(event) {
-    const modal = document.getElementById('modalAccion');
-    if (event.target == modal) {
-      cerrarModalAccion();
-    }
+    if (modal) modal.style.display = 'none';
   }
 </script>
 

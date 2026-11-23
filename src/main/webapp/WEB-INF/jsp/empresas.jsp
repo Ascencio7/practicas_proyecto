@@ -92,9 +92,8 @@
 </div>
 </section>
 
-<!-- ========================================== -->
 <!-- MODAL DE CONFIRMACIÓN DINÁMICO           -->
-<!-- ========================================== -->
+
 <div id="modalAccion" class="custom-modal-overlay" style="display: none;">
   <div class="custom-modal-card">
     <div class="modal-header">
@@ -132,15 +131,26 @@ document.getElementById('searchInput').addEventListener('input', function() {
     });
 });
 
-// Funciones para controlar el modal dinámico
+if (window.__empresasModalHandler) {
+  window.removeEventListener('click', window.__empresasModalHandler);
+}
+window.__empresasModalHandler = function (event) {
+  const modal = document.getElementById('modalAccion');
+  if (modal && event.target === modal) {
+    cerrarModalAccion();
+  }
+};
+window.addEventListener('click', window.__empresasModalHandler);
+
 function abrirModalAccion(tipo, urlAccion) {
     const modal = document.getElementById('modalAccion');
     const titulo = document.getElementById('modalTitulo');
     const mensaje = document.getElementById('modalMensaje');
     const btnConfirmar = document.getElementById('btnConfirmarAccion');
-    
+    if (!modal) return;
+
     btnConfirmar.href = urlAccion;
-    
+
     if (tipo === 'eliminar') {
         titulo.textContent = '¿Desactivar empresa?';
         mensaje.textContent = 'Estás a punto de desactivar esta empresa de forma lógica. Pasará al historial de inactivas.';
@@ -152,20 +162,13 @@ function abrirModalAccion(tipo, urlAccion) {
         btnConfirmar.className = 'btn success';
         btnConfirmar.textContent = 'Sí, restaurar';
     }
-    
+
     modal.style.display = 'flex';
 }
 
 function cerrarModalAccion() {
     const modal = document.getElementById('modalAccion');
-    modal.style.display = 'none';
-}
-
-window.onclick = function(event) {
-    const modal = document.getElementById('modalAccion');
-    if (event.target == modal) {
-        cerrarModalAccion();
-    }
+    if (modal) modal.style.display = 'none';
 }
 </script>
 

@@ -111,7 +111,7 @@
 </div>
 
 <script>
-// Filtrado instantáneo en tiempo real mientras el usuario escribe
+// Filtrado instantáneo en tiempo real
 document.getElementById('searchInput').addEventListener('input', function() {
     let filter = this.value.toLowerCase().trim();
     let rows = document.querySelectorAll('#estudiantesTable tbody tr');
@@ -131,15 +131,26 @@ document.getElementById('searchInput').addEventListener('input', function() {
     });
 });
 
-// Funciones para controlar el modal dinámico
+if (window.__estudiantesModalHandler) {
+  window.removeEventListener('click', window.__estudiantesModalHandler);
+}
+window.__estudiantesModalHandler = function (event) {
+  const modal = document.getElementById('modalAccion');
+  if (modal && event.target === modal) {
+    cerrarModalAccion();
+  }
+};
+window.addEventListener('click', window.__estudiantesModalHandler);
+
 function abrirModalAccion(tipo, urlAccion) {
     const modal = document.getElementById('modalAccion');
     const titulo = document.getElementById('modalTitulo');
     const mensaje = document.getElementById('modalMensaje');
     const btnConfirmar = document.getElementById('btnConfirmarAccion');
-    
+    if (!modal) return;
+
     btnConfirmar.href = urlAccion;
-    
+
     if (tipo === 'eliminar') {
         titulo.textContent = '¿Desactivar estudiante?';
         mensaje.textContent = 'Estás a punto de desactivar este estudiante de forma lógica. Pasará al historial de inactivos.';
@@ -151,20 +162,13 @@ function abrirModalAccion(tipo, urlAccion) {
         btnConfirmar.className = 'btn success';
         btnConfirmar.textContent = 'Sí, restaurar';
     }
-    
+
     modal.style.display = 'flex';
 }
 
 function cerrarModalAccion() {
     const modal = document.getElementById('modalAccion');
-    modal.style.display = 'none';
-}
-
-window.onclick = function(event) {
-    const modal = document.getElementById('modalAccion');
-    if (event.target == modal) {
-        cerrarModalAccion();
-    }
+    if (modal) modal.style.display = 'none';
 }
 </script>
 

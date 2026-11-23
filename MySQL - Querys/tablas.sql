@@ -22,7 +22,7 @@ CREATE TABLE estudiantes (
     carnet VARCHAR(20) NOT NULL UNIQUE,
     nombre VARCHAR(100) NOT NULL,
     carrera VARCHAR(100),
-    tipo_carrera VARCHAR(20) NOT NULL DEFAULT 'TECNICO',
+    tipo_carrera VARCHAR(50), 
     correo VARCHAR(100),
     telefono VARCHAR(20)
 );
@@ -91,7 +91,6 @@ CREATE TABLE evaluaciones(
 
 
 ALTER TABLE practicas ADD COLUMN ciclo_id INT NULL;
-ALTER TABLE estudiantes MODIFY COLUMN tipo_carrera VARCHAR(20) NOT NULL DEFAULT 'TECNICO';
 ALTER TABLE estudiantes ADD COLUMN activo BOOLEAN NOT NULL DEFAULT TRUE;
 ALTER TABLE empresas ADD COLUMN activo BOOLEAN NOT NULL DEFAULT TRUE;
 ALTER TABLE practicas ADD COLUMN activo BOOLEAN NOT NULL DEFAULT TRUE;

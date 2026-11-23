@@ -10,7 +10,7 @@ public class Db {
             + "?useUnicode=true&characterEncoding=UTF-8&useSSL=true&sslMode=REQUIRED"
             + "&allowPublicKeyRetrieval=true&serverTimezone=America/El_Salvador";
     private static final String USER = "avnadmin";
-    private static final String PASS = "AVNS_6u0PHC0XCjsWGkq2wd1";   // Contraseña de Aiven
+    private static final String PASS = "AVNS_6u0PHC0XCjsWGkq2wd1";   
 
     static {
         try { Class.forName("com.mysql.cj.jdbc.Driver"); }

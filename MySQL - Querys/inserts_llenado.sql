@@ -4,33 +4,33 @@ USE practicas_db;
 
 -- 1. Insertar 25 Estudiantes (mezclando activos y algunos inactivos para probar las pestañas)
 
-INSERT INTO estudiantes (carnet, nombre, carrera, correo, telefono, activo) VALUES
-('478521', 'Ana Sofía Martínez', 'Ingeniería en Sistemas', 'ana.martinez@email.com', '7000-0001', TRUE),
-('054789', 'Carlos Alberto Pérez', 'Ingeniería en Sistemas', 'carlos.perez@email.com', '7000-0002', TRUE),
-('784512', 'Lucía Alejandra Gómez', 'Administración de Empresas', 'lucia.gomez@email.com', '7000-0003', TRUE),
-('014527', 'José David Rivas', 'Ingeniería Industrial', 'jose.rivas@email.com', '7000-0004', TRUE),
-('784598', 'María Fernanda Menjívar', 'Licenciatura en Computación', 'maria.menjivar@email.com', '7000-0005', TRUE),
-('012445', 'Kevin Alexander Morales', 'Ingeniería en Sistemas', 'kevin.morales@email.com', '7000-0006', TRUE),
-('001444', 'Gabriela Nicole Flores', 'Mercadotecnia', 'gabriela.flores@email.com', '7000-0007', TRUE),
-('001014', 'Daniel Enrique Castro', 'Ingeniería Civil', 'daniel.castro@email.com', '7000-0008', TRUE),
-('047851', 'Valeria Beatriz Sermeño', 'Administración de Empresas', 'valeria.sermeno@email.com', '7000-0009', TRUE),
-('789241', 'Diego Armando Ramirez', 'Ingeniería en Sistemas', 'diego.ramirez@email.com', '7000-0010', TRUE),
-('098852', 'Beatriz Adriana Cerna', 'Diseño Gráfico', 'beatriz.cerna@email.com', '7000-0011', TRUE),
-('785444', 'Francisco Javier Portillo', 'Ingeniería Industrial', 'francisco.portillo@email.com', '7000-0012', TRUE),
-('785455', 'Saraí Abigail Orellana', 'Contaduría Pública', 'sarai.orellana@email.com', '7000-0013', TRUE),
-('782000', 'Roberto Carlos Mendoza', 'Ingeniería en Sistemas', 'roberto.mendoza@email.com', '7000-0014', TRUE),
-('656524', 'Paola Michelle Granados', 'Administración de Empresas', 'paola.granados@email.com', '7000-0015', TRUE),
-('011118', 'Héctor Manuel Landaverde', 'Ingeniería Eléctrica', 'hector.landaverde@email.com', '7000-0016', TRUE),
-('451014', 'Andrea Stephanie Alfaro', 'Ingeniería en Sistemas', 'andrea.alfaro@email.com', '7000-0017', TRUE),
-('788991', 'Mauricio Ernesto Pinto', 'Licenciatura en Computación', 'mauricio.pinto@email.com', '7000-0018', TRUE),
-('001454', 'Karla Esmeralda Galdámez', 'Mercadotecnia', 'karla.galdamez@email.com', '7000-0019', TRUE),
-('001214', 'Oscar Eduardo Meléndez', 'Ingeniería Civil', 'oscar.melendez@email.com', '7000-0020', TRUE),
+INSERT INTO estudiantes (carnet, nombre, carrera, tipo_carrera, correo, telefono, activo) VALUES
+('478521', 'Ana Sofía Martínez', 'Ingeniería en Sistemas', 'Técnico (480 horas)', 'ana.martinez@email.com', '7000-0001', TRUE),
+('054789', 'Carlos Alberto Pérez', 'Ingeniería en Sistemas', 'Técnico (480 horas)', 'carlos.perez@email.com', '7000-0002', TRUE),
+('784512', 'Lucía Alejandra Gómez', 'Ingeniería en Software', 'Técnico (480 horas)', 'lucia.gomez@email.com', '7000-0003', TRUE),
+('014527', 'José David Rivas', 'Ingeniería Industrial', 'Ingeniería (650 horas)', 'jose.rivas@email.com', '7000-0004', TRUE),
+('784598', 'María Fernanda Menjívar', 'Licenciatura en Computación', 'Técnico (480 horas)', 'maria.menjivar@email.com', '7000-0005', TRUE),
+('012445', 'Kevin Alexander Morales', 'Ingeniería en Sistemas', 'Técnico (480 horas)', 'kevin.morales@email.com', '7000-0006', TRUE),
+('001444', 'Gabriela Nicole Flores', 'Mercadotecnia', 'Técnico (480 horas)', 'gabriela.flores@email.com', '7000-0007', TRUE),
+('001014', 'Daniel Enrique Castro', 'Ingeniería Civil', 'Ingeniería (650 horas)', 'daniel.castro@email.com', '7000-0008', TRUE),
+('047851', 'Valeria Beatriz Sermeño', 'Administración de Empresas', 'Técnico (480 horas)', 'valeria.sermeno@email.com', '7000-0009', TRUE),
+('789241', 'Diego Armando Ramirez', 'Ingeniería en Sistemas', 'Técnico (480 horas)', 'diego.ramirez@email.com', '7000-0010', TRUE),
+('098852', 'Beatriz Adriana Cerna', 'Diseño Gráfico', 'Técnico (480 horas)', 'beatriz.cerna@email.com', '7000-0011', TRUE),
+('785444', 'Francisco Javier Portillo', 'Ingeniería Industrial', 'Ingeniería (650 horas)', 'francisco.portillo@email.com', '7000-0012', TRUE),
+('785455', 'Saraí Abigail Orellana', 'Contaduría Pública', 'Técnico (480 horas)', 'sarai.orellana@email.com', '7000-0013', TRUE),
+('782000', 'Roberto Carlos Mendoza', 'Ingeniería en Sistemas', 'Técnico (480 horas)', 'roberto.mendoza@email.com', '7000-0014', TRUE),
+('656524', 'Paola Michelle Granados', 'Administración de Empresas', 'Técnico (480 horas)', 'paola.granados@email.com', '7000-0015', TRUE),
+('011118', 'Héctor Manuel Landaverde', 'Ingeniería Eléctrica', 'Ingeniería (650 horas)', 'hector.landaverde@email.com', '7000-0016', TRUE),
+('451014', 'Andrea Stephanie Alfaro', 'Ingeniería en Sistemas', 'Técnico (480 horas)', 'andrea.alfaro@email.com', '7000-0017', TRUE),
+('788991', 'Mauricio Ernesto Pinto', 'Licenciatura en Computación', 'Técnico (480 horas)', 'mauricio.pinto@email.com', '7000-0018', TRUE),
+('001454', 'Karla Esmeralda Galdámez', 'Mercadotecnia', 'Técnico (480 horas)', 'karla.galdamez@email.com', '7000-0019', TRUE),
+('001214', 'Oscar Eduardo Meléndez', 'Ingeniería Civil', 'Ingeniería (650 horas)', 'oscar.melendez@email.com', '7000-0020', TRUE),
 -- Estudiantes inactivos de prueba (para la pestaña de Inactivos)
-('214780', 'Claudia María Vides', 'Ingeniería Industrial', 'claudia.vides@email.com', '7000-0021', FALSE),
-('321147', 'Jorge Luis Quijano', 'Administración de Empresas', 'jorge.quijano@email.com', '7000-0022', FALSE),
-('780112', 'Tatiana Lizeth Zelaya', 'Contaduría Pública', 'tatiana.zelaya@email.com', '7000-0023', FALSE),
-('012011', 'Guillermo Enrique Cruz', 'Ingeniería en Sistemas', 'guillermo.cruz@email.com', '7000-0024', FALSE),
-('002154', 'Roxana Marisol Salguero', 'Diseño Gráfico', 'roxana.salguero@email.com', '7000-0025', FALSE);
+('214780', 'Claudia María Vides', 'Ingeniería Industrial', 'Ingeniería (650 horas)', 'claudia.vides@email.com', '7000-0021', FALSE),
+('321147', 'Jorge Luis Quijano', 'Ingeniería en Software', 'Técnico (480 horas)', 'jorge.quijano@email.com', '7000-0022', FALSE),
+('780112', 'Tatiana Lizeth Zelaya', 'Contaduría Pública', 'Técnico (480 horas)', 'tatiana.zelaya@email.com', '7000-0023', FALSE),
+('012011', 'Guillermo Enrique Cruz', 'Ingeniería en Sistemas', 'Técnico (480 horas)', 'guillermo.cruz@email.com', '7000-0024', FALSE),
+('002154', 'Roxana Marisol Salguero', 'Diseño Gráfico', 'Técnico (480 horas)', 'roxana.salguero@email.com', '7000-0025', FALSE);
 
 -- 2. Insertar 25 Empresas de prueba (incluyendo algunas inactivas)
 INSERT INTO empresas (nombre, contacto, correo, telefono, direccion, activo) VALUES

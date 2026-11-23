@@ -30,8 +30,6 @@
 
   <section class="login-form-panel">
     <div class="login-card">
-      <span class="login-welcome-icon"><i class="fa-solid fa-hand-wave" aria-hidden="true"></i></span>
-      <p class="login-kicker">Acceso restringido</p>
       <h2>Inicio de sesión administrativo</h2>
       <p class="login-intro">Ingresa tus credenciales de administrador para acceder al sistema.</p>
 
@@ -68,9 +66,8 @@
   ¿No tienes cuenta? <a href="${ctx}/registro-sesion">Crear una cuenta</a>
 </p>
       </form>
-      <p class="login-security"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Sistema exclusivo para administradores autorizados</p>
     </div>
-    <p class="login-copyright">&copy; 2026 ITCA-FEPADE · Acceso administrativo</p>
+    <p class="login-copyright">&copy; 2026 ITCA-FEPADE</p>
   </section>
 </main>
 
