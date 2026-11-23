@@ -7,6 +7,7 @@ import jakarta.servlet.http.*;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import java.util.Locale;
 
 @WebServlet("/estudiantes")
 public class EstudianteServlet extends BaseServlet {
@@ -94,12 +95,17 @@ public class EstudianteServlet extends BaseServlet {
         String carnet = p(rq, "carnet");
         String nombre = p(rq, "nombre");
         String carrera = p(rq, "carrera");
-        String tipoCarrera = p(rq, "tipo_carrera");
+        String tipoCarrera = p(rq, "tipo_carrera").trim().toUpperCase(Locale.ROOT);
         String correo = p(rq, "correo");
         String telefono = p(rq, "telefono");
 
         if (carnet.isEmpty() || nombre.isEmpty() || tipoCarrera.isEmpty()) {
             flash(rq, "El carnet, el nombre y el nivel de carrera son obligatorios.");
+            rs.sendRedirect(rq.getContextPath() + "/estudiantes?accion=" + (id == 0 ? "nuevo" : "editar&id=" + id));
+            return;
+        }
+        if (!tipoCarrera.equals("TECNICO") && !tipoCarrera.equals("INGENIERIA")) {
+            flash(rq, "Seleccione un nivel de carrera válido.");
             rs.sendRedirect(rq.getContextPath() + "/estudiantes?accion=" + (id == 0 ? "nuevo" : "editar&id=" + id));
             return;
         }
@@ -119,7 +125,7 @@ public class EstudianteServlet extends BaseServlet {
             rs.sendRedirect(rq.getContextPath() + "/estudiantes");
         } catch (Exception ex) {
             ex.printStackTrace();
-            flash(rq, "No se pudo guardar: verifique si el carnet ya se encuentra registrado.");
+            flash(rq, "No se pudo guardar: " + ex.getMessage());
             rs.sendRedirect(rq.getContextPath() + "/estudiantes");
         }
     }

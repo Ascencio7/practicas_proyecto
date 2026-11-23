@@ -2,6 +2,24 @@
 
 USE practicas_db;
 
+-- Migración para bases existentes
+SET @sql_tipo_carrera = (
+    SELECT IF(
+        EXISTS (
+            SELECT 1
+            FROM information_schema.columns
+            WHERE table_schema = 'practicas_db'
+              AND table_name = 'estudiantes'
+              AND column_name = 'tipo_carrera'
+        ),
+        'ALTER TABLE estudiantes MODIFY COLUMN tipo_carrera VARCHAR(20) NOT NULL DEFAULT ''TECNICO''',
+        'ALTER TABLE estudiantes ADD COLUMN tipo_carrera VARCHAR(20) NOT NULL DEFAULT ''TECNICO'' AFTER carrera'
+    )
+);
+PREPARE stmt_tipo_carrera FROM @sql_tipo_carrera;
+EXECUTE stmt_tipo_carrera;
+DEALLOCATE PREPARE stmt_tipo_carrera;
+
 
 -- Procedimiento 1: Registrar las horas
 
@@ -49,6 +67,66 @@ END //
 
 DELIMITER ;
 
+-- Procedimiento 15: Registrar estudiante
+
+DROP PROCEDURE IF EXISTS sp_registrar_estudiante;
+
+DELIMITER //
+
+CREATE PROCEDURE sp_registrar_estudiante(
+    IN p_carnet VARCHAR(20),
+    IN p_nombre VARCHAR(100),
+    IN p_carrera VARCHAR(100),
+    IN p_tipo_carrera VARCHAR(20),
+    IN p_correo VARCHAR(100),
+    IN p_telefono VARCHAR(20)
+)
+BEGIN
+    IF p_tipo_carrera NOT IN ('TECNICO', 'INGENIERIA') THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'El nivel de carrera debe ser TECNICO o INGENIERIA.';
+    END IF;
+
+    INSERT INTO estudiantes (carnet, nombre, carrera, tipo_carrera, correo, telefono, activo)
+    VALUES (p_carnet, p_nombre, p_carrera, p_tipo_carrera, p_correo, p_telefono, TRUE);
+END //
+
+DELIMITER ;
+
+
+
+-- Procedimiento 16: Actualizar estudiante
+
+DROP PROCEDURE IF EXISTS sp_actualizar_estudiante;
+
+DELIMITER //
+
+CREATE PROCEDURE sp_actualizar_estudiante(
+    IN p_id INT,
+    IN p_carnet VARCHAR(20),
+    IN p_nombre VARCHAR(100),
+    IN p_carrera VARCHAR(100),
+    IN p_tipo_carrera VARCHAR(20),
+    IN p_correo VARCHAR(100),
+    IN p_telefono VARCHAR(20)
+)
+BEGIN
+    IF p_tipo_carrera NOT IN ('TECNICO', 'INGENIERIA') THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'El nivel de carrera debe ser TECNICO o INGENIERIA.';
+    END IF;
+
+    UPDATE estudiantes
+    SET carnet = p_carnet,
+        nombre = p_nombre,
+        carrera = p_carrera,
+        tipo_carrera = p_tipo_carrera,
+        correo = p_correo,
+        telefono = p_telefono
+    WHERE id = p_id;
+END //
+
+DELIMITER ;
 
 
 -- Procedimiento 2: Iniciar la practica
