@@ -3,14 +3,14 @@ package com.practicas.util;
 import java.sql.*;
 import java.util.*;
 
-
+/** Acceso a MySQL en la nube (Aiven). */
 public class Db {
 
-    private static final String URL = "jdbc:mysql://añadir_localhost/practicas_db"
-        + "?useUnicode=true&characterEncoding=UTF-8&useSSL=false"
-        + "&allowPublicKeyRetrieval=true&serverTimezone=America/El_Salvador";
-    private static final String USER = "root";
-    private static final String PASS = "";   
+    private static final String URL = "jdbc:mysql://mysql-22662c22-sistema-practicas.h.aivencloud.com:25663/practicas_db"
+            + "?useUnicode=true&characterEncoding=UTF-8&useSSL=true&sslMode=REQUIRED"
+            + "&allowPublicKeyRetrieval=true&serverTimezone=America/El_Salvador";
+    private static final String USER = "avnadmin";
+    private static final String PASS = "AVNS_6u0PHC0XCjsWGkq2wd1";   
 
     static {
         try { Class.forName("com.mysql.cj.jdbc.Driver"); }

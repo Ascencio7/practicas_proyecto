@@ -114,33 +114,43 @@
 
 <script>
   let botonEliminarAnterior = null;
-  const modalEliminarRegistro = document.getElementById('modalEliminarRegistro');
-  document.body.appendChild(modalEliminarRegistro);
+
+  // FIX: no movemos el modal al body, ya está dentro de module-page
+  //      (evita IDs duplicados entre navegaciones SPA).
 
   function abrirConfirmacionEliminacion(url) {
+    const modal = document.getElementById('modalEliminarRegistro');
+    if (!modal) return;
     botonEliminarAnterior = document.activeElement;
     document.getElementById('confirmarEliminarRegistro').href = url;
-    modalEliminarRegistro.style.display = 'flex';
-    document.getElementById('cancelarEliminarRegistro').focus();
+    modal.style.display = 'flex';
+    const cancelar = document.getElementById('cancelarEliminarRegistro');
+    if (cancelar) cancelar.focus();
   }
 
   function cerrarConfirmacionEliminacion(event) {
     if (event && event.target !== event.currentTarget) {
       return;
     }
-
-    modalEliminarRegistro.style.display = 'none';
+    const modal = document.getElementById('modalEliminarRegistro');
+    if (modal) modal.style.display = 'none';
     if (botonEliminarAnterior) {
       botonEliminarAnterior.focus();
       botonEliminarAnterior = null;
     }
   }
 
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && modalEliminarRegistro.style.display === 'flex') {
+  // FIX: usar addEventListener con nombre único para no sobrescribir handlers previos.
+  if (window.__registrosKeyHandler) {
+    document.removeEventListener('keydown', window.__registrosKeyHandler);
+  }
+  window.__registrosKeyHandler = function (event) {
+    const modal = document.getElementById('modalEliminarRegistro');
+    if (event.key === 'Escape' && modal && modal.style.display === 'flex') {
       cerrarConfirmacionEliminacion();
     }
-  });
+  };
+  document.addEventListener('keydown', window.__registrosKeyHandler);
 </script>
 
 </div>

@@ -32,7 +32,6 @@
 
   <section class="login-form-panel">
     <div class="login-card">
-      <p class="login-kicker">Registro abierto</p>
       <h2>Crear nueva cuenta</h2>
       <p class="login-intro">Completa los datos para acceder al sistema.</p>
 
